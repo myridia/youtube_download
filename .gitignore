@@ -2,6 +2,9 @@
 __pycache__/
 *.py[codz]
 *$py.class
+out
+work
+/yt-dlp
 
 # C extensions
 *.so
