@@ -51,7 +51,8 @@ ask_lang() {
 }
 
 safe_name() {
-  printf '%s' "$1" | tr -cd 'A-Za-z0-9' | cut -c1-40
+  printf '%s' "$1" | iconv -c -f UTF-8 -t ASCII//TRANSLIT 2>/dev/null |
+    tr -d "'" | tr -cs 'A-Za-z0-9' '_' | sed 's/^_//' | cut -c1-60 | sed 's/_$//'
 }
 
 pick_srt() {
@@ -172,6 +173,7 @@ step4_burn() {
       printf "  %s + %s -> %s\n" "$(basename "$v")" "$(basename "$srt")" "$(basename "$out")"
       burned=1
     else
+      rm -f "$out"
       printf "  %s FAILED\n" "$(basename "$v")"
     fi
   done
